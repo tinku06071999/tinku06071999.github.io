@@ -1,0 +1,9 @@
+{
+  "name": "Tic Tac Toe",
+  "short_name": "TicTacToe",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8f1",
+  "theme_color": "#17233c",
+  "icons": []
+}

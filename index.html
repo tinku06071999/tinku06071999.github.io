@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17233c">
+  <title>Tic Tac Toe</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">TIC TAC TOE</p>
+      <h1>Make your move</h1>
+    </header>
+
+    <section class="controls">
+      <button id="playersButton" class="chip">Players</button>
+      <label class="chip select-chip">Board
+        <select id="boardSize" aria-label="Board size">
+          <option value="3">3 × 3</option>
+          <option value="4">4 × 4</option>
+          <option value="5">5 × 5</option>
+        </select>
+      </label>
+      <button id="themeButton" class="chip">Theme</button>
+      <button id="historyButton" class="chip">History</button>
+    </section>
+
+    <p id="versus" class="versus"></p>
+    <p id="status" class="status" aria-live="polite">Player X's turn</p>
+
+    <section id="board" class="board" aria-label="Tic Tac Toe board"></section>
+
+    <div class="actions">
+      <button id="restartButton" class="primary">Restart</button>
+      <button id="newGameButton">New game</button>
+    </div>
+  </main>
+
+  <dialog id="playersDialog">
+    <form method="dialog">
+      <h2>Player names</h2>
+      <label>Player X<input id="playerXInput" maxlength="24"></label>
+      <label>Player O<input id="playerOInput" maxlength="24"></label>
+      <div class="dialog-actions">
+        <button value="cancel">Cancel</button>
+        <button id="savePlayers" value="default" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="themeDialog">
+    <form method="dialog">
+      <h2>Choose theme</h2>
+      <button class="theme-option" value="ocean">Ocean <span></span></button>
+      <button class="theme-option" value="sunset">Sunset <span></span></button>
+      <button class="theme-option" value="forest">Forest <span></span></button>
+    </form>
+  </dialog>
+
+  <dialog id="historyDialog">
+    <form method="dialog">
+      <h2>Match history</h2>
+      <div id="historyList" class="history-list"></div>
+      <div class="dialog-actions">
+        <button id="clearHistory" type="button">Clear</button>
+        <button value="close" class="primary">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
