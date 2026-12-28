@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17243a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LotPilot">
+  <title>LotPilot — Parking Operations</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div><strong>LotPilot</strong><span>Parking operations</span></div>
+      </div>
+      <span class="live-pill"><i></i> LIVE</span>
+    </header>
+
+    <main>
+      <section class="page active" id="overviewPage">
+        <div class="page-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Good day</h1><p class="subheading" id="todayLabel"></p></div>
+          <button class="icon-button" id="overviewCheckIn" aria-label="Check in a vehicle">＋</button>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-icon blue">▣</span><p>Vehicles inside</p><strong id="occupancyValue">0</strong><small id="capacityLabel">of 92 spaces</small></article>
+          <article class="metric-card"><span class="metric-icon green">✓</span><p>Available</p><strong id="availableValue">92</strong><small>spaces remaining</small></article>
+          <article class="metric-card revenue"><span class="metric-icon amber">₹</span><p>Today's revenue</p><strong id="revenueValue">₹0</strong><small>recorded exits</small></article>
+          <article class="metric-card tickets"><span class="metric-icon purple">▤</span><p>Open tickets</p><strong id="ticketsValue">0</strong><small>awaiting checkout</small></article>
+        </div>
+        <section class="panel">
+          <div class="section-title"><div><h2>Capacity by vehicle</h2><p>Live space utilization</p></div><span class="panel-badge" id="capacityPercent">0%</span></div>
+          <div id="occupancyRows" class="occupancy-rows"></div>
+        </section>
+        <section class="section-block">
+          <div class="section-title"><div><h2>Recent arrivals</h2><p>Latest active parking tickets</p></div><button class="text-button" data-go="vehiclesPage">View all</button></div>
+          <div id="recentList" class="record-list"></div>
+        </section>
+        <button class="primary-button wide" id="mainCheckIn">＋ &nbsp; Check in vehicle</button>
+      </section>
+
+      <section class="page" id="vehiclesPage">
+        <div class="page-heading"><div><p class="eyebrow">PARKING FLOOR</p><h1>Vehicles</h1><p class="subheading" id="activeCountLabel">0 active tickets</p></div><button class="icon-button" id="vehiclesCheckIn" aria-label="Check in a vehicle">＋</button></div>
+        <label class="search-box"><span>⌕</span><input id="vehicleSearch" type="search" placeholder="Plate, ticket, or space" autocomplete="off"></label>
+        <div class="filter-row" id="vehicleFilters">
+          <button class="filter-chip selected" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="bike">Bike</button>
+          <button class="filter-chip" data-filter="car">Car</button>
+          <button class="filter-chip" data-filter="truck">Truck</button>
+        </div>
+        <div id="vehicleList" class="record-list"></div>
+      </section>
+
+      <section class="page" id="historyPage">
+        <div class="page-heading"><div><p class="eyebrow">COMPLETED VISITS</p><h1>History</h1><p class="subheading">Exited vehicles and recorded payments</p></div><button class="text-button danger-text" id="clearHistory" disabled>Clear</button></div>
+        <label class="search-box"><span>⌕</span><input id="historySearch" type="search" placeholder="Search plate or ticket" autocomplete="off"></label>
+        <div id="historyList" class="record-list"></div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Rates, appearance, and facility</p></div></div>
+        <section class="panel">
+          <div class="section-title"><div><h2>Hourly rates</h2><p>Charged per started hour</p></div></div>
+          <div id="rateControls" class="rate-controls"></div>
+          <p class="helper">One-hour minimum. Amounts are estimates; payment is recorded manually.</p>
+        </section>
+        <section class="panel">
+          <div class="section-title"><div><h2>Appearance</h2><p>Choose your operations theme</p></div></div>
+          <div id="themeOptions" class="theme-options"></div>
+        </section>
+        <section class="panel">
+          <div class="section-title"><div><h2>Facility capacity</h2><p>Spaces reserved by vehicle type</p></div></div>
+          <div id="facilityRows" class="facility-rows"></div>
+        </section>
+        <p class="local-note">Your parking data is saved on this device only. It is not synced to a central server.</p>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Main navigation">
+      <button class="tab active" data-tab="overviewPage"><span>⌂</span>Overview</button>
+      <button class="tab" data-tab="vehiclesPage"><span>▣</span>Vehicles</button>
+      <button class="tab" data-tab="historyPage"><span>◷</span>History</button>
+      <button class="tab" data-tab="settingsPage"><span>⚙</span>Settings</button>
+    </nav>
+  </div>
+
+  <dialog id="checkInDialog" class="sheet">
+    <div class="dialog-header"><div><p class="eyebrow">NEW ARRIVAL</p><h2>Vehicle check-in</h2></div><button class="close-button" data-close="checkInDialog" aria-label="Close">×</button></div>
+    <label class="field-label" for="plateInput">Registration number</label>
+    <input class="text-input" id="plateInput" type="text" maxlength="16" placeholder="e.g. KA01AB1234" autocomplete="off" autocapitalize="characters">
+    <label class="field-label" for="typeInput">Vehicle type</label>
+    <select class="text-input" id="typeInput">
+      <option value="car">Car</option><option value="bike">Bike</option><option value="truck">Truck</option>
+    </select>
+    <div class="availability-box"><span>Available spaces</span><strong id="checkInAvailability">50</strong></div>
+    <p class="form-error" id="checkInError" role="alert"></p>
+    <button class="primary-button wide" id="issueTicket">Issue parking ticket</button>
+  </dialog>
+
+  <dialog id="ticketDialog" class="sheet">
+    <div class="success-mark">✓</div>
+    <div class="dialog-header centered"><div><p class="eyebrow">CHECK-IN COMPLETE</p><h2>Ticket issued</h2></div></div>
+    <div class="ticket-details" id="ticketDetails"></div>
+    <button class="primary-button wide" data-close="ticketDialog">Done</button>
+  </dialog>
+
+  <dialog id="checkoutDialog" class="sheet">
+    <div class="dialog-header"><div><p class="eyebrow">DEPARTURE</p><h2>Vehicle checkout</h2></div><button class="close-button" data-close="checkoutDialog" aria-label="Close">×</button></div>
+    <div class="ticket-details" id="checkoutDetails"></div>
+    <div class="bill-box"><div><span>Billable time</span><strong id="billHours"></strong></div><div><span>Hourly rate</span><strong id="billRate"></strong></div><div class="bill-total"><span>Total due</span><strong id="billTotal"></strong></div></div>
+    <label class="field-label" for="paymentInput">Record payment method</label>
+    <select class="text-input" id="paymentInput"><option value="upi">UPI</option><option value="cash">Cash</option><option value="card">Card</option></select>
+    <p class="helper">This logs a payment method only. It does not charge a card or UPI account.</p>
+    <p class="form-error" id="checkoutError" role="alert"></p>
+    <button class="primary-button wide" id="recordExit">Record payment &amp; exit</button>
+  </dialog>
+
+  <dialog id="noticeDialog" class="sheet">
+    <div class="dialog-header"><div><p class="eyebrow">LOT PILOT</p><h2 id="noticeTitle">Notice</h2></div><button class="close-button" data-close="noticeDialog" aria-label="Close">×</button></div>
+    <p class="notice-message" id="noticeMessage"></p>
+    <button class="primary-button wide" data-close="noticeDialog">Done</button>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
