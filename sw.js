@@ -1,4 +1,4 @@
-const CACHE = "tic-tac-toe-v1";
+const CACHE = "lane-shift-v1";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {

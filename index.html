@@ -3,75 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17233c">
-  <title>Tic Tac Toe</title>
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="Dodge traffic, grab boosts, and chase your high score in a neon-soaked arcade racer.">
+  <title>Lane Shift — Arcade Racer</title>
   <link rel="canonical" href="https://tinku06071999.github.io/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app">
-    <header>
-      <p class="eyebrow">TIC TAC TOE</p>
-      <h1>Make your move</h1>
-    </header>
-
-    <section class="controls">
-      <button id="playersButton" class="chip">Players</button>
-      <label class="chip select-chip">Board
-        <select id="boardSize" aria-label="Board size">
-          <option value="3">3 × 3</option>
-          <option value="4">4 × 4</option>
-          <option value="5">5 × 5</option>
-        </select>
-      </label>
-      <button id="themeButton" class="chip">Theme</button>
-      <button id="historyButton" class="chip">History</button>
+  <main class="layout">
+    <section class="intro">
+      <a class="brand" href="./" aria-label="Lane Shift home"><span class="brand-mark">LS</span> AFTER HOURS ARCADE</a>
+      <p class="eyebrow">ONE MORE RUN. ONE MORE LANE.</p>
+      <h1>LANE<br><span>SHIFT</span></h1>
+      <p class="description">Traffic is chaos. You? Unbothered. Weave through the rush, snag nitro, and keep the streak alive.</p>
+      <div class="feature-list" aria-label="Game features">
+        <span><i class="feature-dot dot-lime"></i> DODGE THE DRAMA</span>
+        <span><i class="feature-dot dot-pink"></i> COLLECT NITRO</span>
+        <span><i class="feature-dot dot-orange"></i> CHASE YOUR BEST</span>
+      </div>
+      <p class="desktop-hint">← → OR A / D TO DRIVE <span>·</span> SPACE TO PAUSE</p>
     </section>
 
-    <p id="versus" class="versus"></p>
-    <p id="status" class="status" aria-live="polite">Player X's turn</p>
+    <section class="arcade" aria-label="Lane Shift arcade game">
+      <div class="arcade-top">
+        <div class="live-label"><span class="live-dot"></span><span id="gameStatus">READY WHEN YOU ARE</span></div>
+        <button id="soundButton" class="sound-button" type="button" aria-label="Turn sound off" title="Toggle sound">♫ <span id="soundLabel">SOUND ON</span></button>
+      </div>
+      <div class="scorebar" aria-label="Scoreboard">
+        <div class="score-box"><span class="score-label">SCORE</span><strong id="scoreValue">000000</strong></div>
+        <div class="score-box best-score"><span class="score-label">PERSONAL BEST</span><strong id="bestValue">000000</strong></div>
+        <div class="score-box speed-score"><span class="score-label">SPEED</span><strong><span id="speedValue">0</span><small> KM/H</small></strong></div>
+      </div>
 
-    <section id="board" class="board" aria-label="Tic Tac Toe board"></section>
+      <div class="game-frame">
+        <canvas id="gameCanvas" width="420" height="680" aria-label="Arcade racing game. Use the arrow keys or on-screen controls to dodge traffic."></canvas>
+        <div id="gameOverlay" class="game-overlay">
+          <div class="overlay-card">
+            <p id="overlayEyebrow" class="overlay-eyebrow">YOUR NIGHT. YOUR RULES.</p>
+            <h2 id="overlayTitle">READY<br>TO ROLL?</h2>
+            <p id="overlayMessage">Dodge traffic. Grab nitro.<br>Try not to become a meme.</p>
+            <button id="startButton" class="start-button" type="button">START YOUR RUN <span>↗</span></button>
+            <p class="overlay-hint">ARROW KEYS / A D <span>·</span> SPACE</p>
+          </div>
+        </div>
+      </div>
 
-    <div class="actions">
-      <button id="restartButton" class="primary">Restart</button>
-      <button id="newGameButton">New game</button>
-    </div>
+      <div class="game-controls">
+        <button id="leftButton" class="steer-button" type="button" aria-label="Steer left"><span>←</span><small>LEFT</small></button>
+        <button id="boostButton" class="boost-button" type="button" aria-label="Hold to use nitro" disabled><span>✦</span> NITRO</button>
+        <div class="control-tip"><span class="tip-icon">✦</span> GRAB THE GLOW<br>AVOID THE FLOW</div>
+        <button id="rightButton" class="steer-button" type="button" aria-label="Steer right"><span>→</span><small>RIGHT</small></button>
+      </div>
+      <div class="mobile-hint">TAP THE ARROWS TO SWITCH LANES</div>
+    </section>
   </main>
-
-  <dialog id="playersDialog">
-    <form method="dialog">
-      <h2>Player names</h2>
-      <label>Player X<input id="playerXInput" maxlength="24"></label>
-      <label>Player O<input id="playerOInput" maxlength="24"></label>
-      <div class="dialog-actions">
-        <button value="cancel">Cancel</button>
-        <button id="savePlayers" value="default" class="primary">Save</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="themeDialog">
-    <form method="dialog">
-      <h2>Choose theme</h2>
-      <button class="theme-option" value="ocean">Ocean <span></span></button>
-      <button class="theme-option" value="sunset">Sunset <span></span></button>
-      <button class="theme-option" value="forest">Forest <span></span></button>
-    </form>
-  </dialog>
-
-  <dialog id="historyDialog">
-    <form method="dialog">
-      <h2>Match history</h2>
-      <div id="historyList" class="history-list"></div>
-      <div class="dialog-actions">
-        <button id="clearHistory" type="button">Clear</button>
-        <button value="close" class="primary">Close</button>
-      </div>
-    </form>
-  </dialog>
-
   <script src="app.js"></script>
 </body>
 </html>

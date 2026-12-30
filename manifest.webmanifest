@@ -1,9 +1,9 @@
 {
-  "name": "Tic Tac Toe",
-  "short_name": "TicTacToe",
+  "name": "Lane Shift Arcade Racer",
+  "short_name": "Lane Shift",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fff8f1",
-  "theme_color": "#17233c",
+  "background_color": "#10120f",
+  "theme_color": "#10120f",
   "icons": []
 }
